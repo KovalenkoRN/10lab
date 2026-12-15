@@ -1,0 +1,11 @@
+.columns{display:flex;gap:var(--gap);margin-top:22px;flex-wrap:wrap;align-items:flex-start}
+.columns section{flex:1 1 320px}
+.columns article{display:flex;gap:12px;align-items:center;padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.columns i{height:12px;width:12px;border-radius:4px;flex:none}
+.columns article div:last-child{margin-left:auto;text-align:right}
+.columns small{display:block}
+.ring,.ring div{display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:50%}
+.ring{margin:28px auto;width:min(220px,100%);aspect-ratio:1;padding:20px}
+.ring div{width:100%;height:100%;background:var(--panel);text-align:center;overflow-wrap:anywhere;padding:10px}
+.ring strong{font-size:20px;max-width:100%}
+.columns p{margin-top:16px}

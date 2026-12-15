@@ -1,0 +1,7 @@
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form label{display:block;color:#ced1dd;font-size:14px;margin-bottom:6px}
+.form textarea{min-height:100px}
+.wide{grid-column:1/-1}
+.feedback{display:flex;gap:8px;font-size:14px;margin-top:4px}
+.feedback small{margin-left:auto;white-space:nowrap}
+@media(max-width:550px){.form{grid-template-columns:minmax(0,1fr);gap:10px}}

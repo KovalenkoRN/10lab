@@ -1,0 +1,7 @@
+.page{max-width:740px;margin:auto}
+.back{background:none;color:var(--muted);padding:10px 0;margin-bottom:14px}
+.detail{overflow-wrap:anywhere}
+.detail strong{font-size:30px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:15px;border-block:1px solid var(--line);margin:24px 0;padding:20px 0}
+.detail dt{color:var(--muted)}.detail dd{text-align:right;margin:0}
+.detail p{margin-bottom:25px;white-space:pre-wrap}
