@@ -1,0 +1,9 @@
+.summary{display:flex;gap:var(--gap);margin-bottom:26px;flex-wrap:wrap}
+.card{flex:1;position:relative;overflow:hidden;padding-bottom:61px}
+.card h2{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:0;font-weight:500;color:#c1c6d1}
+.card h2 svg{color:var(--color)}
+.card strong{display:block;color:var(--color);font-size:clamp(24px,2.7vw,34px);margin-top:8px;letter-spacing:-.04em;overflow-wrap:anywhere}
+.card>svg{position:absolute;bottom:0;left:0;width:100%;height:52px;color:var(--color)}
+.balance{background:var(--lime);--color:#14200f;border-color:transparent}.balance h2{color:#273619}
+.income{--color:var(--green)}.expense{--color:var(--red)}
+@media(max-width:700px){.balance{flex-basis:100%}.card{padding:15px 12px 40px}.card>svg{height:34px}.card strong{font-size:20px}.balance strong{font-size:30px}.summary{margin-bottom:16px}}
