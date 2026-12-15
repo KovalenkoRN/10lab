@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useFinanceContext } from '../context/FinanceContext'
 import { useOperations } from '../hooks/useOperations'
@@ -31,11 +31,18 @@ function Filters({ filters, change, clear, error }) {
   </section>
 }
 
+function CategoryIcon({ item }) {
+  // У учебных операций нет фотографий. Для них и при сбое загрузки используем локальный SVG.
+  const [failed, setFailed] = useState(false)
+  if (!item.image || failed) return <Icon name={item.category} size={21}/>
+  return <img alt="" width="24" height="24" src={item.image} onError={() => setFailed(true)}/>
+}
+
 function Row({ item, from }) {
   const planned = item.status === 'planned'
   return <article>
     <Link className={s.row} to={'/transaction/' + item.id} state={{ from }}>
-      <span className={s.badge}><Icon name={item.category} size={21}/></span>
+      <span className={s.badge}><CategoryIcon item={item}/></span>
       <div><h3>{item.title}</h3><small>{item.category}</small></div>
       <div className={s.amount}>
         <strong className={planned ? s.plan : item.type}>{item.type === 'income' ? '+' : '−'}{money(item.amount)}</strong>

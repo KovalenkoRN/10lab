@@ -10,7 +10,7 @@ function load() {
     const data = JSON.parse(localStorage.getItem(KEY))
     if (Array.isArray(data) && new Set(data.map(t => t.id)).size === data.length &&
       data.every(t => typeof t.id === 'string' && /^[\w-]+$/.test(t.id) &&
-        typeof t.amount === 'number' && typeof t.note === 'string' && !Object.keys(validate(t)).length))
+        typeof t.title === 'string' && typeof t.amount === 'number' && typeof t.note === 'string' && !Object.keys(validate(t)).length))
       return data
   } catch {
     // При недоступном хранилище приложение работает в памяти.
@@ -32,7 +32,7 @@ export function FinanceProvider({ children }) {
   function save(t) {
     if (t.id) setData(rows => rows.map(row => row.id === t.id ? t : row))
     else {
-      const item = { ...t, id: crypto.randomUUID() }
+      const item = { ...t, id: crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-') }
       setData(rows => [item, ...rows])
     }
   }

@@ -29,7 +29,7 @@ export default function OperationForm({ item, cancel, from }) {
     const Tag = options ? 'select' : key === 'note' ? 'textarea' : 'input'
     const limit = key === 'note' ? NOTE_LIMIT : key === 'title' ? 80 : 0
     const length = String(values[key]).length
-    const error = (submitted || touched[key] || (limit && length > limit)) && errors[key]
+    const error = (submitted || touched[key] || (limit > 0 && length > limit)) && errors[key]
     const ids = [error ? key + '-error' : '', limit ? key + '-counter' : ''].filter(Boolean).join(' ')
     const props = {
       id: key, name: key, value: values[key], 'aria-invalid': Boolean(error),
